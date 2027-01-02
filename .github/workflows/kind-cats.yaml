@@ -18,12 +18,12 @@ jobs:
         uses: ./.github/actions/build-fileserver-image
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: cloudfoundry/kind-deployment/.github/actions/setup-cf@v0.26.0
+      - uses: cloudfoundry/kind-deployment/.github/actions/setup-cf@v0.27.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           load-images: ${{ steps.fileserver.outputs.load-images }}
           additional-values-files: ${{ steps.fileserver.outputs.values-file }}
-      - uses: cloudfoundry/kind-deployment/.github/actions/setup-cf-tests@v0.26.0
+      - uses: cloudfoundry/kind-deployment/.github/actions/setup-cf-tests@v0.27.0
         with:
           test-repo: cf-acceptance-tests
           config-template: ${{ github.workspace }}/.github/cats-config.tpl
